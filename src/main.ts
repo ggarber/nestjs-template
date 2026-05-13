@@ -1,5 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import { Logger } from 'nestjs-pino';
 import * as net from 'net';
 
 function getAvailablePort(startPort: number): Promise<number> {
@@ -16,7 +17,8 @@ function getAvailablePort(startPort: number): Promise<number> {
 }
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  app.useLogger(app.get(Logger));
   const port = await getAvailablePort(process.env.PORT ? parseInt(process.env.PORT, 10) : 3000);
   await app.listen(port);
   console.log(`Application is running on: ${await app.getUrl()}`);

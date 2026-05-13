@@ -1,9 +1,16 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Query } from '@nestjs/common';
+import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 
 @Controller()
 export class AppController {
+  constructor(
+    @InjectPinoLogger(AppController.name)
+    private readonly logger: PinoLogger,
+  ) { }
+
   @Get('hello_world')
-  getHello(): string {
-    return 'Hello, World!';
+  getHello(@Query('name') name?: string): string {
+    this.logger.info({ name }, 'Hello world endpoint called');
+    return `Hello, ${name || 'World'}!`;
   }
 }
