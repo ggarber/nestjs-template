@@ -1,0 +1,34 @@
+{
+  "agent": {
+    "shared_credential_profile": "AmazonCloudWatchAgent",
+    "shared_credential_file": "/root/.aws/credentials",
+    "debug": true,
+    "metrics_collection_interval": 10
+  },
+  "logs": {
+    "metrics_collected": {
+      "prometheus": {
+        "cluster_name": "nestjs-local-cluster",
+        "log_group_name": "/aws/containerinsights/nestjs-local-cluster/prometheus",
+        "prometheus_config_path": "/etc/prometheus/prometheus.yaml",
+        "emf_processor": {
+          "metric_namespace": "Company/ApplicationName",
+          "metric_declaration": [
+            {
+              "source_labels": ["job"],
+              "label_matcher": "^nestjs-local$",
+              "dimensions": [["method", "status_code"]],
+              "metric_selectors": ["^http_requests_total$"]
+            },
+            {
+              "source_labels": ["job"],
+              "label_matcher": "^nestjs-local$",
+              "dimensions": [["result"]],
+              "metric_selectors": ["^hello_world_calls_total$"]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
